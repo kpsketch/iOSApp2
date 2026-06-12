@@ -5,63 +5,63 @@ struct PrizeView: View {
     let foundCount: Int
 
     var body: some View {
-
         VStack(spacing: 25) {
 
-            Text("Prize Status")
+            Text("Reward Status")
                 .font(.largeTitle)
                 .fontWeight(.bold)
 
-            // All 10 items found
-            if foundCount >= 10 {
+            Image(systemName: prizeIcon)
+                .font(.system(size: 70))
+                .foregroundColor(prizeColor)
 
-                Label(
-                    "$5000 Grand Prize Entry!",
-                    systemImage: "trophy.fill"
-                )
+            Text(prizeMessage)
                 .font(.title2)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
 
-            }
-
-            // 7 or more items found
-            else if foundCount >= 7 {
-
-                Label(
-                    "20% Discount Code Earned",
-                    systemImage: "gift.fill"
-                )
-                .font(.title2)
-
-            }
-
-            // 5 or more items found
-            else if foundCount >= 5 {
-
-                Label(
-                    "10% Discount Code Earned",
-                    systemImage: "gift"
-                )
-                .font(.title2)
-
-            }
-
-            // Less than 5 items
-            else {
-
-                Label(
-                    "Keep searching for more items.",
-                    systemImage: "magnifyingglass"
-                )
-                .font(.title3)
-            }
-
-            Text("Items Found: \(foundCount)")
+            Text("Items Found: \(foundCount)/10")
                 .font(.headline)
+
+            ProgressView(value: Double(foundCount), total: 10)
+                .padding()
 
             Spacer()
         }
         .padding()
-        .navigationTitle("Rewards")
+        .navigationTitle("Prizes")
+    }
+
+    var prizeMessage: String {
+        if foundCount >= 10 {
+            return "$5000 Grand Prize Entry!"
+        } else if foundCount >= 7 {
+            return "20% Discount Code Earned"
+        } else if foundCount >= 5 {
+            return "10% Discount Code Earned"
+        } else {
+            return "Keep hunting to unlock rewards."
+        }
+    }
+
+    var prizeIcon: String {
+        if foundCount >= 10 {
+            return "trophy.fill"
+        } else if foundCount >= 5 {
+            return "gift.fill"
+        } else {
+            return "magnifyingglass"
+        }
+    }
+
+    var prizeColor: Color {
+        if foundCount >= 10 {
+            return .yellow
+        } else if foundCount >= 5 {
+            return .green
+        } else {
+            return .blue
+        }
     }
 }
 
